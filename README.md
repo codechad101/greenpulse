@@ -30,10 +30,11 @@ The QR code below is a real one. Scan it, and it opens the passport of the first
 ## How it works
 
 **A passport without a server.** The QR code has to work on a phone that has never seen the tree, and there is no
-database to ask. So the link carries the whole record. It sits behind the `#` of the address, which browsers do not send
-to the site, and takes fewer than 650 characters even with the longest names. Anyone can edit such a link, so
-[`decodePassport`](lib/passport.ts) checks everything in it, and [the tests](tests/passport.test.ts) try forged ones.
-The price is that a printed code shows the tree as it was on the day it was made.
+database to ask. So the link carries the tree itself, with its last 10 waterings. All of it sits behind the `#` of the
+address, which browsers do not send to the site, and takes fewer than 650 characters even with the longest names. Anyone
+can edit such a link, so [`decodePassport`](lib/passport.ts) checks everything in it, and
+[the tests](tests/passport.test.ts) try forged ones. The price is that a printed code shows the tree as it was on the
+day it was made.
 
 **Days, not times.** A watering belongs to a calendar day where the person is. Dates are stored as text and counted in
 whole days, so a watering late in the evening does not slip to the next day, and nothing shifts when the clocks change.
@@ -53,7 +54,7 @@ before it starts again. Loading an old copy adds what is missing and never remov
 
 ## Run it
 
-This needs Node.js 22 or newer.
+This needs Node.js. It is tested with version 22.
 
 ```bash
 git clone https://github.com/codechad101/greenpulse.git
