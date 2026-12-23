@@ -23,8 +23,8 @@ The first visit shows five made-up trees in Golden Gate Park, which can be remov
 The QR code below is a real one. Scan it, and it opens the passport of the first tree.
 
 <p>
-  <img src="docs/passport.png" width="480" alt="A tree passport with a QR code, a name, a species and a planting date">
-  <img src="docs/phone.jpg" width="220" alt="The page of one tree on a phone, below the map">
+  <img src="docs/passport.png" width="480" align="top" alt="A tree passport with a QR code, a name, a species and a planting date">
+  <img src="docs/phone.jpg" width="220" align="top" alt="The page of one tree on a phone, below the map">
 </p>
 
 ## How it works
