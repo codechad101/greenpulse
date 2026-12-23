@@ -1,19 +1,30 @@
 {
   "name": "greenpulse",
-  "version": "1.0.0",
-  "description": "GreenPulse - Tree tracking and care application",
-  "main": "index.js",
-  "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "cd backend && npm run dev",
-    "client": "cd frontend && npm run dev",
-    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
-    "setup": "npm run install-all && echo '✅ Dependencies installed! Now:' && echo '1. Set up PostgreSQL database: createdb greenpulse' && echo '2. Configure backend/.env file' && echo '3. Configure frontend/.env.local file' && echo '4. Run: cd backend && node scripts/seed.js' && echo '5. Start: npm run dev'"
-  },
-  "keywords": ["trees", "environment", "community", "tracking"],
-  "author": "",
+  "private": true,
+  "description": "A map and watering log for planted trees that runs entirely in the browser",
   "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "uqr": "^0.1.3"
+  },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
   }
 }
