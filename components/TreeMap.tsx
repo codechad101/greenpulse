@@ -82,6 +82,11 @@ export default function TreeMap({ markers, selected, pin, onSelect, onPick, onMo
         zIndexOffset: id === selected ? 1000 : 0,
       })
         .on("click", () => select(id))
+        .on("keydown", ({ originalEvent }) => {
+          if (originalEvent.key !== "Enter" && originalEvent.key !== " ") return;
+          originalEvent.preventDefault();
+          select(id);
+        })
         .addTo(layer);
     }
     if (pin) {

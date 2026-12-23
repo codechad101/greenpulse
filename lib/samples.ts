@@ -5,11 +5,11 @@ import type { Tree } from "./trees";
 // Made-up trees in Golden Gate Park, San Francisco, so that the map is not empty on the first visit.
 // Name, species, age in days, days since the last watering, latitude, longitude.
 const SAMPLES: [string, string, number, number, number, number][] = [
-  ["Meadow oak", "Coast live oak", 120, 10, 37.77015, -122.48255],
-  ["Path cypress", "Monterey cypress", 40, 7, 37.77078, -122.47655],
-  ["Corner redwood", "Coast redwood", 900, 5, 37.76905, -122.47115],
-  ["Young buckeye", "California buckeye", 15, 2, 37.76855, -122.48745],
-  ["Lawn maple", "Bigleaf maple", 500, 12, 37.77125, -122.48965],
+  ["Meadow oak", "Coast live oak", 120, 10, 37.7694, -122.4845],
+  ["Path cypress", "Monterey cypress", 40, 7, 37.7717, -122.4748],
+  ["Corner redwood", "Coast redwood", 900, 5, 37.768, -122.47],
+  ["Young buckeye", "California buckeye", 15, 2, 37.7689, -122.4878],
+  ["Lawn maple", "Bigleaf maple", 500, 12, 37.7702, -122.4921],
 ];
 
 export function sampleTrees(today: string): Tree[] {

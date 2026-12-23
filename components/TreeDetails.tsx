@@ -43,7 +43,7 @@ export default function TreeDetails({ tree, today, onChange, onEdit, onDelete, o
       <p className="status">
         <StatusIcon status={status} />
         <strong>{describe(days)}</strong>
-        {tree.waterings.length === 0 ? "No watering logged yet" : formatDate(due)}
+        {tree.waterings.length === 0 ? "No watering logged yet" : `Due ${formatDate(due)}`}
       </p>
       <form action={logWatering} className="row">
         <label className="field">
