@@ -4,7 +4,7 @@
 
 A map and watering log for the trees you plant. It runs in the browser, with no account and no server.
 
-**[Open the app](https://hack1-ochre.vercel.app)**
+**[Open the app](https://codechad101.github.io/greenpulse/)**
 
 ![The map of five sample trees next to a list that shows which ones need water](docs/map.jpg)
 
@@ -59,7 +59,8 @@ npm run dev
 ```
 
 Then open http://localhost:3000. `npm test` runs the tests, and `npm run build` writes the finished site to `out`. Set
-`NEXT_PUBLIC_BASE_PATH` to serve it from a subfolder.
+`NEXT_PUBLIC_BASE_PATH` to serve it from a subfolder. Each change on `main` that passes the tests is published to GitHub
+Pages.
 
 | Folder | Contents |
 |---|---|
@@ -67,6 +68,7 @@ Then open http://localhost:3000. `npm test` runs the tests, and `npm run build` 
 | [`components`](components) | The interface, in React |
 | [`app`](app) | The two pages, in Next.js, and the style sheet |
 | [`tests`](tests) | Tests of everything in `lib` |
+| [`frontend`](frontend) | One file that forwards the old address, hack1-ochre.vercel.app, to the app |
 
 ## History
 
