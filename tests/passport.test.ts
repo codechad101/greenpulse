@@ -34,9 +34,13 @@ test("only the last 10 waterings are in the link", () => {
   expect(read?.tree.waterings).toEqual(days.slice(-10));
 });
 
-test("the longest possible record still fits a QR code that a phone can read", () => {
-  const longest = { ...oak, name: "é".repeat(60), species: "é".repeat(60) };
-  expect(encodePassport(longest, "2026-01-02").length).toBeLessThan(500);
+test("the longest names in any script still fit a QR code that a phone can read", () => {
+  const waterings = Array.from({ length: 10 }, (_, i) => `2025-12-${i + 10}`);
+  for (const letter of ["a", "é", "木", "क"]) {
+    const name = letter.repeat(60);
+    const longest = { ...oak, planted: "2025-12-01", name, species: name, waterings };
+    expect(encodePassport(longest, "2026-01-02").length).toBeLessThan(650);
+  }
 });
 
 test("the forged links below are only broken by their change", () => {

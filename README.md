@@ -20,6 +20,8 @@ A map and watering log for the trees you plant. It runs in the browser, with no 
 
 The first visit shows five made-up trees in Golden Gate Park, which can be removed with one click.
 
+The QR code below is a real one. Scan it, and it opens the passport of the first tree.
+
 <img src="docs/passport.png" width="480" alt="A tree passport with a QR code, a name, a species and a planting date">
 <img src="docs/phone.jpg" width="220" alt="The page of one tree on a phone, below the map">
 
@@ -27,7 +29,7 @@ The first visit shows five made-up trees in Golden Gate Park, which can be remov
 
 **A passport without a server.** The QR code has to work on a phone that has never seen the tree, and there is no
 database to ask. So the link carries the whole record. It sits behind the `#` of the address, which browsers do not send
-to the site, and takes fewer than 500 characters. Anyone can edit such a link, so
+to the site, and takes fewer than 650 characters even with the longest names. Anyone can edit such a link, so
 [`decodePassport`](lib/passport.ts) checks everything in it, and [the tests](tests/passport.test.ts) try forged ones.
 The price is that a printed code shows the tree as it was on the day it was made.
 
