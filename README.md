@@ -1,360 +1,77 @@
-# GreenPulse - Track, Care, Verify Trees
+# GreenPulse
 
-> **🌱 Live Demo:** [https://hack1-ochre.vercel.app](https://hack1-ochre.vercel.app)
+[![tests](https://github.com/codechad101/greenpulse/actions/workflows/tests.yml/badge.svg)](https://github.com/codechad101/greenpulse/actions/workflows/tests.yml)
 
-A full-stack web application to track, care for, and verify trees after plantation using community contributions and AI guidance.
+A map and watering log for the trees you plant. It runs in the browser, with no account and no server.
 
-## 🚀 Quick Start
+**[Open the app](https://hack1-ochre.vercel.app)**
 
-Visit the live demo: **[hack1-ochre.vercel.app](https://hack1-ochre.vercel.app)**
+![The map of five sample trees next to a list that shows which ones need water](docs/map.jpg)
 
-## Features
+## What it does
 
-- 🌳 **Tree Registration & Digital Passport** - Register trees with GPS location and QR codes
-- 🗺️ **Interactive Map Dashboard** - View trees and tasks on an interactive map
-- 🤝 **Volunteer Tasks** - Join watering, health check, and planting tasks
-- 💧 **Watering Guidance** - Get personalized watering reminders and best practices
-- 🤖 **AI Health Tracking** - Monitor tree health with AI-powered analysis
-- 👨‍🔬 **Botanist Reviews** - Expert review system for flagged trees
-- 📊 **Environmental Impact Metrics** - Track oxygen production and CO₂ absorption
-- 🏆 **Community Leaderboards** - Gamification with badges and contribution points
-- 👥 **Admin & CSR Dashboards** - Management tools and impact reports
+- **Map.** Click a place to add a tree. Its pin shows how it is doing by colour and by sign: a tick, a drop when it
+  is due today, an exclamation mark when it is late.
+- **Watering schedule.** Every 7 days in the first year, and then at an interval you choose for each tree.
+- **Tree passport.** A page for each tree with a QR code to print and hang on it. Anyone who scans the code sees the
+  species, the planting date and the last waterings.
+- **Photo check.** Measures how much of a photo is green, to compare photos of the same tree over time.
+- **Copies.** Save all trees to a file and load them in another browser.
 
-## Tech Stack
+The first visit shows five made-up trees in Golden Gate Park, which can be removed with one click.
 
-### Frontend
-- **Next.js 14** - React framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **Leaflet** - Interactive maps
-- **Recharts** - Data visualization
-- **React Hot Toast** - Notifications
+<img src="docs/passport.png" width="480" alt="A tree passport with a QR code, a name, a species and a planting date">
+<img src="docs/phone.jpg" width="220" alt="The page of one tree on a phone, below the map">
 
-### Backend
-- **Node.js** - Runtime
-- **Express** - Web framework
-- **PostgreSQL** - Primary database (via Sequelize ORM)
-- **MongoDB** - Document storage for photos and AI logs
-- **JWT** - Authentication
-- **Cloudinary** - Image storage (optional)
-- **Node-cron** - Scheduled tasks
+## How it works
 
-### AI/ML
-- **Python + OpenCV** - Image analysis (simulated in current implementation)
-- Health score calculation based on greenness index
+**A passport without a server.** The QR code has to work on a phone that has never seen the tree, and there is no
+database to ask. So the link carries the whole record. It sits behind the `#` of the address, which browsers do not send
+to the site, and takes fewer than 500 characters. Anyone can edit such a link, so
+[`decodePassport`](lib/passport.ts) checks everything in it, and [the tests](tests/passport.test.ts) try forged ones.
+The price is that a printed code shows the tree as it was on the day it was made.
 
-## Project Structure
+**Days, not times.** A watering belongs to a calendar day where the person is. Dates are stored as text and counted in
+whole days, so a watering late in the evening does not slip to the next day, and nothing shifts when the clocks change.
+[The tests](tests/dates.test.ts) cover both.
 
-```
-greenpulse/
-├── backend/
-│   ├── config/
-│   │   └── database.js          # PostgreSQL connection
-│   ├── models/                  # Sequelize models
-│   │   ├── User.js
-│   │   ├── Tree.js
-│   │   ├── Species.js
-│   │   ├── Task.js
-│   │   ├── HealthLog.js
-│   │   ├── BotanistReview.js
-│   │   └── index.js            # Model associations
-│   ├── routes/                  # API routes
-│   │   ├── auth.js
-│   │   ├── trees.js
-│   │   ├── tasks.js
-│   │   ├── health.js
-│   │   ├── impact.js
-│   │   ├── reports.js
-│   │   └── admin.js
-│   ├── middleware/
-│   │   └── auth.js              # JWT authentication
-│   ├── services/
-│   │   ├── aiHealthService.js  # AI health analysis
-│   │   └── scheduler.js         # Cron jobs
-│   ├── utils/
-│   │   └── wateringGuidance.js  # Watering logic
-│   ├── scripts/
-│   │   └── seed.js              # Database seeding
-│   └── server.js                # Express server
-├── frontend/
-│   ├── app/                     # Next.js app directory
-│   │   ├── page.tsx            # Home page
-│   │   ├── login/
-│   │   ├── register/
-│   │   ├── map/                 # Map dashboard
-│   │   ├── trees/[id]/         # Tree detail page
-│   │   ├── tasks/
-│   │   ├── community/
-│   │   ├── profile/
-│   │   ├── admin/
-│   │   └── botanist/
-│   ├── components/
-│   │   ├── Navbar.tsx
-│   │   └── MapComponent.tsx
-│   └── lib/
-│       └── api.ts               # API client
-└── README.md
-```
+**Nothing is thrown away quietly.** If the saved trees cannot be read, the page says so and offers the damaged file
+before it starts again. Loading an old copy adds what is missing and never removes a watering.
 
-## Installation
+## Limits
 
-### Prerequisites
+- The schedule is a rule of thumb. It knows nothing about rain, heat or soil.
+- The photo check measures colour. Light, background and season change the result, and it cannot tell whether a tree is
+  healthy.
+- The trees are stored in one browser. Clearing its data deletes them, unless you saved a copy.
+- The map pictures come from OpenStreetMap, so its servers can see which area you look at. Your trees are not sent
+  anywhere.
 
-- Node.js 18+ and npm
-- PostgreSQL 14+
-- MongoDB 6+
-- (Optional) Python 3.8+ for AI service
+## Run it
 
-### Backend Setup
+This needs Node.js 22 or newer.
 
-1. Navigate to backend directory:
 ```bash
-cd backend
-```
-
-2. Install dependencies:
-```bash
+git clone https://github.com/codechad101/greenpulse.git
+cd greenpulse
 npm install
-```
-
-3. Create `.env` file from `.env.example`:
-```bash
-cp .env.example .env
-```
-
-4. Update `.env` with your database credentials:
-```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=greenpulse
-DB_USER=postgres
-DB_PASSWORD=your_password
-
-MONGODB_URI=mongodb://localhost:27017/greenpulse
-JWT_SECRET=your_super_secret_jwt_key
-```
-
-5. Create PostgreSQL database:
-```sql
-CREATE DATABASE greenpulse;
-```
-
-6. Start MongoDB service
-
-7. Run database migrations and seed:
-```bash
-node scripts/seed.js
-```
-
-8. Start the server:
-```bash
 npm run dev
 ```
 
-Backend will run on `http://localhost:5000`
+Then open http://localhost:3000. `npm test` runs the tests, and `npm run build` writes the finished site to `out`. Set
+`NEXT_PUBLIC_BASE_PATH` to serve it from a subfolder.
 
-### Frontend Setup
+| Folder | Contents |
+|---|---|
+| [`lib`](lib) | The logic without any interface: dates, schedule, storage, passport links and the green measurement |
+| [`components`](components) | The interface, in React |
+| [`app`](app) | The two pages, in Next.js, and the style sheet |
+| [`tests`](tests) | Tests of everything in `lib` |
 
-1. Navigate to frontend directory:
-```bash
-cd frontend
-```
+## History
 
-2. Install dependencies:
-```bash
-npm install
-```
+This began as the landing page of a hackathon project, for an app that had not been built. Later it was rebuilt as the
+app itself. The tag [`hackathon`](https://github.com/codechad101/greenpulse/tree/hackathon) has the original.
 
-3. Create `.env.local` file:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
-
-4. Start development server:
-```bash
-npm run dev
-```
-
-Frontend will run on `http://localhost:3000`
-
-### Running Both Together
-
-From the root directory:
-```bash
-npm run dev
-```
-
-This uses `concurrently` to run both frontend and backend.
-
-## API Documentation
-
-For complete API documentation, see [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)
-
-## Database Schema
-
-### PostgreSQL Tables
-
-**Users**
-- id (UUID)
-- email (unique)
-- password (hashed)
-- firstName, lastName
-- role (volunteer, organizer, botanist, admin)
-- city
-- contributionPoints
-- badges (array)
-- avatar
-
-**Species**
-- id (UUID)
-- name (unique)
-- scientificName
-- avgOxygenPerYear (kg)
-- avgCO2Absorption (kg)
-- wateringFrequency (days)
-- fertilizerRecommendation
-- bestFertilizerSeason (array)
-
-**Trees**
-- id (UUID)
-- gpsLat, gpsLng
-- speciesId (FK)
-- plantedBy (FK to Users)
-- plantedOn
-- qrCode (unique)
-- lastWatered, lastHealthCheck
-- currentHeight (meters)
-- city
-- status (healthy, needs_water, needs_check, flagged, reviewed)
-- aiHealthScore (0-1)
-
-**Tasks**
-- id (UUID)
-- type (watering, health_check, planting)
-- treeId (FK, nullable)
-- locationLat, locationLng
-- city
-- status (open, in_progress, completed, cancelled)
-- assignedTo (FK to Users)
-- volunteersJoined (array of UUIDs)
-- scheduledDate, completedAt
-
-**HealthLogs**
-- id (UUID)
-- treeId (FK)
-- status
-- height
-- notes
-- photoUrl
-- aiAnalysis (JSONB)
-- flaggedForReview
-- reviewedBy (FK to Users)
-- reviewedAt
-
-**BotanistReviews**
-- id (UUID)
-- healthLogId (FK)
-- botanistId (FK to Users)
-- decision
-- notes
-- recommendations
-
-### MongoDB Collections
-
-- **photos** - Tree photos with metadata
-- **ai_logs** - AI analysis results and history
-
-## Watering Guidance Logic
-
-- **Newly planted trees** (< 1 year): Water every 7 days
-- **Established trees**: Water based on species frequency (default: 14 days)
-- **Best time**: Early morning (before 10 AM)
-- **Method**: Deep soak for new trees, deep watering for established
-
-## Fertilizer Guidance
-
-- Best seasons: Spring and Fall (configurable per species)
-- Recommendations shown based on current season
-- Species-specific fertilizer needs displayed
-
-## AI Health Analysis
-
-Current implementation simulates AI analysis:
-- Calculates greenness index (0-1)
-- Determines health score
-- Flags trees for review if score < 0.6
-- Stores analysis results in JSONB format
-
-**To implement real AI:**
-1. Create Python service with OpenCV
-2. Calculate actual green pixel ratio
-3. Compare with previous photos for growth
-4. Detect stress indicators
-5. Update `backend/services/aiHealthService.js` to call Python service
-
-## Scheduled Tasks
-
-- **Daily at 6 AM**: Check trees needing water, create watering tasks
-- **Weekly on Monday at 8 AM**: Check trees needing health checks, create tasks
-
-## User Roles
-
-- **volunteer** - Can join tasks, update tree health, view maps
-- **organizer** - Can create tasks, view reports
-- **botanist** - Can review flagged trees, provide expert guidance
-- **admin** - Full access to all features and admin dashboard
-
-## Deployment
-
-### Frontend (Vercel)
-
-The frontend is deployed on Vercel:
-**[https://hack1-ochre.vercel.app](https://hack1-ochre.vercel.app)**
-
-To deploy your own:
-1. Connect GitHub repository to Vercel
-2. Set root directory to `frontend`
-3. Deploy automatically on push
-
-### Backend (Heroku/Railway)
-
-1. Set environment variables in hosting platform
-2. Ensure PostgreSQL and MongoDB are configured
-3. Deploy:
-```bash
-git push heroku main
-```
-
-For detailed deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md)
-
-## Testing
-
-Run backend tests:
-```bash
-cd backend
-npm test
-```
-
-## Sample Data
-
-Seed script creates:
-- 4 tree species (Oak, Maple, Pine, Birch)
-- Admin user (admin@greenpulse.com / admin123)
-- Botanist user (botanist@greenpulse.com / botanist123)
-- Volunteer user (volunteer@greenpulse.com / volunteer123)
-- 3 sample trees in San Francisco
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## License
-
-MIT License
-
-## Support
-
-For issues and questions, please open an issue on GitHub.
+Released under the [MIT License](LICENSE). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright)
+contributors.
