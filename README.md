@@ -22,8 +22,10 @@ The first visit shows five made-up trees in Golden Gate Park, which can be remov
 
 The QR code below is a real one. Scan it, and it opens the passport of the first tree.
 
-<img src="docs/passport.png" width="480" alt="A tree passport with a QR code, a name, a species and a planting date">
-<img src="docs/phone.jpg" width="220" alt="The page of one tree on a phone, below the map">
+<p>
+  <img src="docs/passport.png" width="480" alt="A tree passport with a QR code, a name, a species and a planting date">
+  <img src="docs/phone.jpg" width="220" alt="The page of one tree on a phone, below the map">
+</p>
 
 ## How it works
 
@@ -60,7 +62,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. `npm test` runs the tests, and `npm run build` writes the finished site to `out`. Set
+Then open `http://localhost:3000`. `npm test` runs the tests, and `npm run build` writes the finished site to `out`. Set
 `NEXT_PUBLIC_BASE_PATH` to serve it from a subfolder. Each change on `main` that passes the tests is published to GitHub
 Pages.
 
