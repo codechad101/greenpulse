@@ -1,27 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter"
-});
-
 export const metadata: Metadata = {
-  title: "GreenPulse - Track, Care, Verify Trees",
-  description: "Community-powered tree tracking and care platform using AI guidance and volunteer contributions",
+  title: "GreenPulse",
+  description:
+    "A map and watering log for the trees you plant. It runs in your browser and needs no account.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} antialiased font-sans`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
