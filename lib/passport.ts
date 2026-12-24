@@ -35,6 +35,8 @@ export function decodePassport(text: string): Passport | null {
     const record: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
     if (!Array.isArray(record) || record.length > 8 + WATERINGS_IN_LINK) return null;
     const [format, made, name, species, planted, interval, lat, lng, ...waterings] = record;
+    // Arithmetic counts null and an empty text as 0, which would show as 1 January 1970.
+    if (![made, planted, ...waterings].every(Number.isInteger)) return null;
     const tree = {
       id: "passport",
       name,
