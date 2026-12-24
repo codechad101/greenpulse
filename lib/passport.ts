@@ -27,6 +27,14 @@ export function encodePassport(tree: Tree, made: string): string {
   return base64.replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 
+/** The link to a passport, written afresh. The one it was opened with can be too long for a QR code. */
+export function passportLink(page: string, { tree, made }: Passport): string {
+  const url = new URL(page);
+  url.search = "";
+  url.hash = encodePassport(tree, made);
+  return url.href;
+}
+
 /** Read a link. Anyone can edit one, so anything unexpected in it gives null. */
 export function decodePassport(text: string): Passport | null {
   try {

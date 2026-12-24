@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { formatDate } from "@/lib/dates";
-import { decodePassport, type Passport } from "@/lib/passport";
+import { decodePassport, passportLink, type Passport } from "@/lib/passport";
 import { FIRST_YEAR_INTERVAL } from "@/lib/schedule";
 import QrCode from "./QrCode";
 import TreeMap from "./TreeMap";
@@ -27,7 +27,7 @@ export default function PassportView() {
       {link && (
         <main>
           {passport ? (
-            <Card passport={passport} link={link} />
+            <Card passport={passport} link={passportLink(link, passport)} />
           ) : (
             <>
               <h2>This link does not hold a tree</h2>

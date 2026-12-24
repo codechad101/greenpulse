@@ -1,5 +1,6 @@
+import { encode } from "uqr";
 import { expect, test } from "vitest";
-import { decodePassport, encodePassport } from "../lib/passport";
+import { decodePassport, encodePassport, passportLink } from "../lib/passport";
 import type { Tree } from "../lib/trees";
 
 const oak: Tree = {
@@ -41,6 +42,19 @@ test("the longest names in any script still fit a QR code that a phone can read"
     const longest = { ...oak, planted: "2025-12-01", name, species: name, waterings };
     expect(encodePassport(longest, "2026-01-02").length).toBeLessThan(650);
   }
+});
+
+test("the link to a passport stays the same when it is written afresh", () => {
+  const link = `https://example.org/tree/#${encodePassport(oak, "2026-01-02")}`;
+  expect(passportLink(link, decodePassport(new URL(link).hash.slice(1))!)).toBe(link);
+});
+
+test("a passport opened with a very long link still fits in a QR code", () => {
+  const padded = JSON.stringify([1, 20455, "\u0001".repeat(60), "Oak", 19783, 14, 37.8, -122.5]) + " ".repeat(5000);
+  const passport = decodePassport(btoa(padded))!;
+  const link = passportLink(`https://example.org/tree/?${"a".repeat(5000)}#${btoa(padded)}`, passport);
+  expect(() => encode(link, { ecc: "M" })).not.toThrow();
+  expect(decodePassport(new URL(link).hash.slice(1))).toEqual(passport);
 });
 
 test("the forged links below are only broken by their change", () => {
